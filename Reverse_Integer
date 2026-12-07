@@ -1,0 +1,15 @@
+In this 21 days challenge i have started to solve the dsa problems 
+Here is Day1:
+
+1)Reverse Integer:
+
+simple just to reverse the integer 
+
+x=123,output=321 
+
+algorithm :
+Using the mod operator which gives the last digit for example if there is 123 to get 321 we can use the mod operator as 123%10 which gives the output as 3 
+
+so by looping it we can get the answer but here is the formula now by doing (reverse=reverse*10+mod) because if 
+
+  reverse=3 then with the formula 3*10+2 becomes 32 so that now the reverse is 32 where 32*10 is 320 and adding 1 it wuld become 321 which is the required answer
