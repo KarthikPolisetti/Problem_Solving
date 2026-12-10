@@ -1,0 +1,20 @@
+Day2: 
+
+Valid Palindrome :
+
+x=121 palindrome or not :if reverse then it is true;
+
+algo:
+
+reverse the number check with the original number:
+
+while(x!=0){
+
+rev=rev+mod%10;
+x=x/10;
+
+}
+return org==rev;
+
+}
+
