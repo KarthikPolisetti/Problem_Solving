@@ -1,0 +1,57 @@
+Add two digits 
+
+Given an integer num, repeatedly add all its digits until the result has only one digit, and return it.
+Example 1:
+Input: num = 38
+Output: 2
+Explanation: The process is
+38 --> 3 + 8 --> 11
+11 --> 1 + 1 --> 2 
+Since 2 has only one digit, return it.
+
+Example 2:
+Input: num = 0
+Output: 0
+
+
+for this problem what i have done which is accepted by the leetcode which has time complexity o(log n) which took 2ms (remember leetcode accpeted it but not the optimal answer)
+
+My Accepted code:
+
+int res=0;
+while(num>=0){
+if(num<=9){
+return num;
+}
+int last_num=num%10;
+int prev_num=num/10;
+res=last_num+prev_num;
+num=res;
+}
+
+ex dry run:
+num=38 
+
+For 1st iteration:           For 2nd iteration:
+num=38;                      num=11;
+last_num=8;                  last_num=1;
+prev_num=3;                  prev_num=1;
+res=3+8=11;                  res=1+1=2;
+num=11;                      num=2;
+output=2 (according to the condition num<=9) so it is done!
+
+
+Some better code :
+
+
+int res=0;
+while(num>9){
+res=(num%10)+(num/10);
+num=res;
+}
+
+
+final optimal approach is with math formula 
+
+if(num==0){return 0;}
+return 1+(num-1)%9;
