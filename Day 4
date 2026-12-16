@@ -1,5 +1,23 @@
 count no of primes
 
+prime: only divisible  1 and itself.
 from 2 to n how many no of primes are there 
 
-using sieve of eraosthenes we have to solve it but i was currently confused with it so i am gonna solve it and understand it deeply tommorow
+using sieve of eraosthenes we can do it easily 
+
+here is the deep explanation 
+
+now imagine there is 'n' number now 
+
+2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+
+think of there is a array from 0 to n+1 like if there is n as 30 then create a array as [n+1]
+
+in any programming language the array if it is byte array which is byte[] prime=new byte[n+1] is created with by default with all 0's inside by default 
+
+now with the sieve algorithm lets take first unvisited(prime[i]==0) now if we find unvisited number then what ever that is divisible by that unvisited number 
+
+for example if our unvisited number is 2 then our first work is to find all the numbers divisible by 2 until n for example 4,6,8,10,12,14,16,18,20,22,24,26,28,30 all are 
+divisible by 2 so mark is visited by making it prime[j]=1
+at the end we run another loop to check what ever the numbers are prime[i]==0 print or cnt it 
+
