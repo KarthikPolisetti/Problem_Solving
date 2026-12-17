@@ -1,0 +1,66 @@
+Finding Greatest Common Divisor in leetcode 1979
+
+to find the gcd of a number i have written the code which is brute force where it first finds the 
+
+Max and Min of the given array list 
+
+i have written my own functions to find the greatest number and smallest number 
+now third function is to find the numbers dividing both greatest and smallest number 
+
+Brute Force:
+
+public int findMax(int nums){
+      int max=nums[0];
+      for(int i=0;i<nums.length;i++){
+          if(nums[i]>max){
+              max=nums[i];
+          }}
+      return max;
+}
+
+
+public int findMin(int nums){
+      int min=nums[0];
+      for(int i=0;i<nums.length;i++){
+          if(nums[i]>min){
+              min=nums[i];
+          }}
+      return min;
+}
+
+public List<Integer> findDivisor(int n1,int n2){
+      List<Integer> arr=new ArrayList<>();
+      int n=0;
+      if(n1>n2){ n=n1;}
+      else{n=n2;}
+      for(int i=0;i<n;i++){
+        if(n1%i==0 &&n2%i==0){
+        arr.add(i);
+      }}
+    return arr;
+}
+
+public int findGcd(int nums){ 
+//brute force call functions and declare a array to store the nums we will get the answer 
+Optimal :
+
+int a=findMax(nums);
+int b=findMin(nums);
+int res=0;
+while(a>0 && b>0){
+if(a>b){
+a=a%b;
+}
+else{
+b=b%a;}
+}
+
+if(a==0){
+res=b;
+}
+else{
+res=a;
+}
+return res;
+
+}
