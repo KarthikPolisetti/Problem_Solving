@@ -1,0 +1,34 @@
+square of a sorted array leetcode 977
+
+input:[-4,-1,0,3,10]
+output:[0,1,9,16,100]
+
+The simplest way when the question mentioned sorted is to take a new array and compare the first and last end of the array 
+
+Optimal 2 pointer Approach 
+
+take new array with the same length of the existing array 
+
+int[] res=new int[nums.length];
+
+square the following array first by doing it nums[i]=nums[i]*nums[i];
+
+then take a head (starts from first of the array) and take from tail(from ending) 
+
+now start comparing both which is least add it to the starting in new array 
+
+
+code (logic):
+        int i=0;
+        int j=nums.length-1;
+        for(int pos=nums.length-1;pos>=0;pos--){
+            if(nums[i]>nums[j]){
+                res[pos]=nums[i];
+                i++;
+            }
+            else{
+                res[pos]=nums[j];
+                j--;
+            }
+        }
+
